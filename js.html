@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride NG - Leave a Review (plain JS)</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+<body>
+    <header class="container py-4">
+        <h1>Rides.ng</h1>
+        <nav aria-label="Main">
+            <a href="./index.html">Home</a> |
+            <a href="./listing.html">Listing</a>
+        </nav>
+    </header>
+
+    <main class="container pb-5">
+        <h2 class="mb-4">Leave a review (plain JavaScript)</h2>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <label for="name" class="form-label">Your name</label>
+                <input id="name" type="text" class="form-control mb-3"
+                       placeholder="e.g. Ezeh">
+
+                <label for="car" class="form-label">Car</label>
+                <select id="car" class="form-select mb-3">
+                    <option>BMW X1</option>
+                    <option>BMW X3</option>
+                    <option>BMW X5</option>
+                    <option>BMW X6</option>
+                    <option>BMW 330i</option>
+                    <option>BMW M4</option>
+                </select>
+
+                <label for="comment" class="form-label">Your review</label>
+                <textarea id="comment" class="form-control" rows="5"
+                          maxlength="200"
+                          placeholder="What did you think of the car?"></textarea>
+                <div class="form-text"><span id="count">0</span> / 200 characters</div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <h3 class="h5">Live preview</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title h6" id="out-title"></h4>
+                        <p class="card-text" id="out-comment"></p>
+                    </div>
+                </div>
+                <p class="mt-3 text-muted" id="out-raw"></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 1. Look up every element we need to read or change
+        const nameInput   = document.getElementById('name');
+        const carSelect   = document.getElementById('car');
+        const commentBox  = document.getElementById('comment');
+        const count       = document.getElementById('count');
+        const outTitle    = document.getElementById('out-title');
+        const outComment  = document.getElementById('out-comment');
+        const outRaw      = document.getElementById('out-raw');
+
+        // 2. One function that reads the inputs and rewrites every output
+        function update() {
+            const name    = nameInput.value.trim();
+            const car     = carSelect.value;
+            const comment = commentBox.value;
+
+            outTitle.textContent   = (name || 'Anonymous') + ' on the ' + car;
+            outComment.textContent = comment || 'Your review will appear here as you type.';
+            count.textContent      = comment.length;
+            outRaw.textContent     = 'Raw data: name = "' + name + '", car = "' + car + '"';
+        }
+
+        // 3. Wire each input to that function by hand
+        nameInput.addEventListener('input', update);
+        carSelect.addEventListener('change', update);
+        commentBox.addEventListener('input', update);
+
+        // 4. Run once so the page isn't blank on load
+        update();
+    </script>
+</body>
+</html>
